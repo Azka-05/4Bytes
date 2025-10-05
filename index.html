@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./navbar.css"> <!-- link to the nav bar -->
+    <link rel="stylesheet" href="./style.css"> <!-- link index to style.css -->
+    <!-- NetCDF.js library for processing NASA data files -->
+    <script src="https://cdn.jsdelivr.net/npm/netcdfjs@2/dist/netcdfjs.min.js"></script>
+    <title>WeatherBytes</title>
+</head>
+<body>
+
+     <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="nav-left">
+            <img class="nav-logo" src="./images/Weatherbytes.png" alt="WeatherBytes logo" />
+            <a href="index.html" class="nav-name">WeatherBytes</a>
+        </div>
+        <div class="nav-right">
+            <a class="nav-link active" href="index.html">☀ DASHBOARD</a>
+            <a class="nav-link" href="about.html">ℹ ABOUT</a>
+            <a class="nav-link" href="chat.html">🌤 CLOUDCHAT</a>
+        </div>
+    </nav>
+
+    <!-- Search Container (Initial State) -->
+    <div id="search-container">
+        <h1>WeatherBytes</h1>
+        <input type="text" id="city" placeholder="Enter City">
+        <button onclick="getWeather()">Search</button>
+    </div>
+
+    <!-- Weather Container (Shows after search) -->
+    <div id="weather-container" style="display: none;">
+        <div id="top-bar">
+            <div id="top-search">
+                <input type="text" id="city-top" placeholder="Enter City">
+                <button onclick="getWeather()">Search</button>
+            </div>
+            <div id="date-filter">
+                <input type="date" id="date-select">
+                <input type="time" id="time-select">
+                <button onclick="filterWeather()" class="filter-btn">Apply Filter</button>
+                <button onclick="resetFilter()" class="filter-btn">Reset</button>
+            </div>
+        </div>
+
+        <!-- Weather Info Panel -->
+        <div id="weather-info-panel">
+            <img id="weather-icon" alt="Weather Icon">
+            <div id="temp-div"></div>  <!-- Temperature -->
+            <div id="weather-info"></div> <!-- Weather info -->
+            
+            <!-- NASA AIRS Satellite Data Section -->
+            <div id="satellite-data" style="display: none;">
+                <h4>🛰️ NASA AIRS Satellite Data</h4>
+                <div id="airs-temperature"></div>
+                <div id="temperature-comparison"></div>
+                <div id="temperature-analysis"></div>
+            </div>
+            
+            <div id="hourly-forecast"></div> <!-- Hourly forecast -->
+        </div>
+
+        <!-- Right Panel: Weekly Summary -->
+        <div id="right-panel">
+            <h3>Weekly Weather Summary & Suggestions</h3>
+            <div id="weekly-summary"></div>
+        </div>
+    </div>
+
+    <!-- animated clouds -->
+    <div class="cloud cloud1"></div>
+    <div class="cloud cloud2"></div>
+
+    <!-- flowers -->
+    <div class="flower flower1">🌻</div>
+    <div class="flower flower2">🌸</div>
+    <div class="flower flower3">🌼</div>
+
+    <script src="./script.js"></script> <!-- link index to script.js -->
+</body>
+</html>

@@ -1,0 +1,85 @@
+:root {
+    --navbar-height: 70px;
+    --navbar-bg: rgba(255, 255, 255, 0.95);
+}
+
+/* NAVBAR */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: var(--navbar-height);
+    background: var(--navbar-bg);
+    backdrop-filter: blur(10px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 30px;
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+    border-bottom: 2px solid rgba(255, 193, 7, 0.3);
+}
+
+.nav-left { 
+    display: flex; 
+    align-items: center; 
+    gap: 15px; 
+}
+
+.nav-logo {
+  height: 120px;
+  width: auto;
+  filter: drop-shadow(0 2px 8px rgba(255, 193, 7, 0.3));
+  transition: transform 0.3s ease;
+  display: block; 
+}
+
+.nav-logo:hover {
+  transform: scale(1.1);
+}
+
+
+.nav-name {
+    font-size: 1.3rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, #2e0a49, #a3a3f0, #6ecb72);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.nav-right { 
+    display: flex; 
+    gap: 20px; 
+    align-items: center; 
+}
+
+.nav-link {
+    color: #2d3748;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    padding: 8px 16px;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+}
+
+.nav-link:hover {
+    background: rgba(255, 193, 7, 0.2);
+    color: #F57C00;
+}
+
+.nav-link.active {
+    background: linear-gradient(135deg, #FFA726, #FFCA28);
+    color: white;
+}
+
+/* So page content doesn't hide under navbar */
+main, .about-container, #weather-container {
+    padding-top: calc(var(--navbar-height) + 20px);
+}
+
+
